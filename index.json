@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "base": "https://data-python.github.io/pyflow-plugins/",
+  "plugins": [
+    {
+      "id": "demo-json2csv",
+      "name": "JSON 转 CSV",
+      "version": "0.1.0",
+      "description": "把 JSON 数组转成 CSV。转换在插件内完成，写盘问壳要能力。",
+      "trust": "official",
+      "capabilities": [
+        "fs.saveFile",
+        "fs.writeFile"
+      ],
+      "minShell": "20261210"
+    },
+    {
+      "id": "json-merge",
+      "name": "JSON 合并",
+      "version": "0.1.0",
+      "description": "挑几个 JSON 文件拼成一个数组。读文件和落盘都问壳要路径，插件只经手字符串。",
+      "trust": "official",
+      "capabilities": [
+        "fs.pickFiles",
+        "fs.readFile",
+        "fs.saveFile",
+        "fs.writeFile"
+      ],
+      "minShell": "20261210"
+    },
+    {
+      "id": "raw-echo",
+      "name": "通道自检",
+      "version": "0.1.0",
+      "description": "验证裸 iframe 通道：能力调用能不能出去、拒绝码能不能回来。",
+      "trust": "community",
+      "capabilities": [
+        "app.info",
+        "app.capabilities"
+      ],
+      "minShell": "20261210"
+    }
+  ]
+}
