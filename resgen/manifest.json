@@ -1,0 +1,23 @@
+{
+  "id": "resgen",
+  "name": "资源代码生成（归档）",
+  "version": "0.1.0",
+  "description": "已归档：资源 + 规则 + LLM 生成代码文件，由本机 resgen 服务提供。",
+  "trust": "official",
+  "capabilities": [
+    "service.status",
+    "service.start",
+    "service.stop",
+    "service.logs",
+    "service.install",
+    "service.installFile",
+    "service.uninstall",
+    "fs.pickDirectory",
+    "fs.pickFiles"
+  ],
+  "minShell": "20261221",
+  "service": {
+    "mode": "managed",
+    "entry": "service/service.json"
+  }
+}

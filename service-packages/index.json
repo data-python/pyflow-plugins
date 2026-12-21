@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "packages": {
+    "vanna-sql": {
+      "0.2.0": {
+        "win-x64": {
+          "file": "vanna-sql-0.2.0-win-x64.zip",
+          "sha256": "2f63485a1638d661e046d6ca3cc293bb159d4fe1ef5b96dc1cfa8fd0c3302d28",
+          "size": 56965644
+        }
+      }
+    },
+    "sqlchat": {
+      "0.1.0": {
+        "win-x64": {
+          "file": "sqlchat-0.1.0-win-x64.zip",
+          "sha256": "f5db94181d756b6c8e09e881f4cb1d95b48f6287e558207e729848dde5227672",
+          "size": 84539220
+        }
+      }
+    },
+    "wrenai": {
+      "0.1.0": {
+        "win-x64": {
+          "file": "wrenai-0.1.0-win-x64.zip",
+          "sha256": "d0cd7df5029281998c9012d4002f9b4c46c1e4afd9a353752bf2cb3301683da8",
+          "size": 182846554,
+          "parts": [
+            {
+              "file": "wrenai-0.1.0-win-x64.zip.part001",
+              "sha256": "96cc161c900ec48c8f08329cda953f89ca3e161ed519ecb100878738ef920fa2",
+              "size": 94371840
+            },
+            {
+              "file": "wrenai-0.1.0-win-x64.zip.part002",
+              "sha256": "df87305c20806659425ac393d37e257aa90bf1114ef15747842d8b008cbc56f3",
+              "size": 88474714
+            }
+          ]
+        }
+      }
+    },
+    "db-gpt": {
+      "0.1.0": {
+        "win-x64": {
+          "file": "db-gpt-0.1.0-win-x64.zip",
+          "sha256": "a53e3fa0352cc9a04f5d2e9e7570c5117639eb7d9ff044c03d47b3b4c5a680e2",
+          "size": 264548143,
+          "parts": [
+            {
+              "file": "db-gpt-0.1.0-win-x64.zip.part001",
+              "sha256": "4dc1141b8771965ce2cc6a03449156905b42b6c669ffcf1bf2e47a936a897898",
+              "size": 94371840
+            },
+            {
+              "file": "db-gpt-0.1.0-win-x64.zip.part002",
+              "sha256": "a1bf7dc676f57ced563d61e60f210b142e33abc76b449e0649ca2251584c7947",
+              "size": 94371840
+            },
+            {
+              "file": "db-gpt-0.1.0-win-x64.zip.part003",
+              "sha256": "9b2e3c374cdd27442765a8a1cf1f14d054a511e5e0985de236307fb8abf8ef3d",
+              "size": 75804463
+            }
+          ]
+        }
+      }
+    },
+    "resgen": {
+      "0.1.0": {
+        "win-x64": {
+          "file": "resgen-0.1.0-win-x64.zip",
+          "sha256": "44f97f97e3a528c3a65670399c10090f4d07d303d574d81b88292b61ea4096e7",
+          "size": 15636446
+        }
+      }
+    },
+    "doggen": {
+      "0.1.0": {
+        "win-x64": {
+          "file": "doggen-0.1.0-win-x64.zip",
+          "sha256": "85fe100f41344a1d064c85461911fc4530d4bc09c0c9fe196ef40b30e50a6f83",
+          "size": 11505459
+        }
+      }
+    }
+  },
+  "updatedAt": "2026-12-21T14:36:45.124765+00:00"
+}

@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "base": "https://data-python.github.io/pyflow-plugins/",
+  "plugins": [
+    {
+      "id": "db-gpt",
+      "name": "DB-GPT 问SQL",
+      "version": "0.1.0",
+      "description": "本地启动 DB-GPT 服务并用自然语言查询数据库",
+      "trust": "official",
+      "capabilities": [
+        "service.status",
+        "service.start",
+        "service.stop",
+        "service.logs",
+        "service.install",
+        "service.installFile",
+        "fs.pickFiles",
+        "service.uninstall"
+      ],
+      "minShell": "20261221",
+      "service": {
+        "mode": "managed",
+        "entry": "service/service.json"
+      }
+    },
+    {
+      "id": "demo-json2csv",
+      "name": "JSON 转 CSV",
+      "version": "0.1.0",
+      "description": "把 JSON 数组转成 CSV。转换在插件内完成，写盘问壳要能力。",
+      "trust": "official",
+      "capabilities": [
+        "fs.saveFile",
+        "fs.writeFile"
+      ],
+      "minShell": "20261210"
+    },
+    {
+      "id": "doggen",
+      "name": "大狼狗代码生成（归档）",
+      "version": "0.1.0",
+      "description": "已归档：SQL / JSON 解析 + FreeMarker 模板生成代码，由本机 doggen 服务提供。",
+      "trust": "official",
+      "capabilities": [
+        "service.status",
+        "service.start",
+        "service.stop",
+        "service.logs",
+        "service.install",
+        "service.installFile",
+        "service.uninstall",
+        "fs.pickDirectory",
+        "fs.saveFile",
+        "fs.pickFiles"
+      ],
+      "minShell": "20261221",
+      "service": {
+        "mode": "managed",
+        "entry": "service/service.json"
+      }
+    },
+    {
+      "id": "json-merge",
+      "name": "JSON 合并",
+      "version": "0.1.0",
+      "description": "挑几个 JSON 文件拼成一个数组。读文件和落盘都问壳要路径，插件只经手字符串。",
+      "trust": "official",
+      "capabilities": [
+        "fs.pickFiles",
+        "fs.readFile",
+        "fs.saveFile",
+        "fs.writeFile"
+      ],
+      "minShell": "20261210"
+    },
+    {
+      "id": "raw-echo",
+      "name": "插件通道自检",
+      "version": "0.1.0",
+      "description": "验证裸 iframe 通道：能力调用能不能出去、拒绝码能不能回来。",
+      "trust": "community",
+      "capabilities": [
+        "app.info",
+        "app.capabilities"
+      ],
+      "minShell": "20261210"
+    },
+    {
+      "id": "resgen",
+      "name": "资源代码生成（归档）",
+      "version": "0.1.0",
+      "description": "已归档：资源 + 规则 + LLM 生成代码文件，由本机 resgen 服务提供。",
+      "trust": "official",
+      "capabilities": [
+        "service.status",
+        "service.start",
+        "service.stop",
+        "service.logs",
+        "service.install",
+        "service.installFile",
+        "service.uninstall",
+        "fs.pickDirectory",
+        "fs.pickFiles"
+      ],
+      "minShell": "20261221",
+      "service": {
+        "mode": "managed",
+        "entry": "service/service.json"
+      }
+    },
+    {
+      "id": "sqlchat",
+      "name": "SQLChat",
+      "version": "0.1.0",
+      "description": "在对话里写 SQL、查数据库，SQLChat 负责生成与执行。",
+      "trust": "official",
+      "capabilities": [
+        "service.status",
+        "service.start",
+        "service.stop",
+        "service.logs",
+        "service.install",
+        "service.installFile",
+        "fs.pickFiles",
+        "service.uninstall"
+      ],
+      "minShell": "20261220",
+      "service": {
+        "mode": "managed",
+        "entry": "service/service.json"
+      }
+    },
+    {
+      "id": "vanna-sql",
+      "name": "Vanna 问SQL",
+      "version": "0.2.0",
+      "description": "用自然语言问数据库，Vanna 负责生成 SQL 并执行。",
+      "trust": "official",
+      "capabilities": [
+        "service.status",
+        "service.start",
+        "service.stop",
+        "service.logs",
+        "service.install",
+        "service.installFile",
+        "fs.pickFiles",
+        "service.uninstall",
+        "service.env.get",
+        "service.env.save"
+      ],
+      "minShell": "20261221",
+      "service": {
+        "mode": "managed",
+        "entry": "service/service.json"
+      }
+    },
+    {
+      "id": "wrenai",
+      "name": "WrenAI 问SQL",
+      "version": "0.1.0",
+      "description": "本地启动 WrenAI MCP 服务并管理语义层入口",
+      "trust": "official",
+      "capabilities": [
+        "service.status",
+        "service.start",
+        "service.stop",
+        "service.logs",
+        "service.install",
+        "service.installFile",
+        "fs.pickFiles",
+        "service.uninstall"
+      ],
+      "minShell": "20261221",
+      "service": {
+        "mode": "managed",
+        "entry": "service/service.json"
+      }
+    },
+    {
+      "id": "zerorunner",
+      "name": "ZeroRunner 自动化测试",
+      "version": "0.1.0",
+      "description": "连接外部 ZeroRunner 服务，在 PyFlow 里使用接口自动化、UI 自动化与测试报告。",
+      "trust": "official",
+      "capabilities": [
+        "service.status",
+        "service.configure"
+      ],
+      "minShell": "20261220",
+      "service": {
+        "mode": "external",
+        "entry": "service/service.json"
+      }
+    }
+  ]
+}

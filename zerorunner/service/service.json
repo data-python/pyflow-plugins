@@ -1,0 +1,11 @@
+{
+  "id": "zerorunner",
+  "name": "ZeroRunner 自动化测试",
+  "version": "0.1.0",
+  "mode": "external",
+  "port": 8998,
+  "healthPath": "/",
+  "url": "http://127.0.0.1:8998/",
+  "defaultUrl": "http://127.0.0.1:8998/",
+  "installHint": "尚未配置 ZeroRunner 地址：请先启动 ZeroRunner 服务，再填写前端访问地址（默认 http://127.0.0.1:8998/）"
+}

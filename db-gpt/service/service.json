@@ -1,0 +1,17 @@
+{
+  "id": "db-gpt",
+  "name": "DB-GPT 问SQL",
+  "version": "0.1.0",
+  "mode": "managed",
+  "port": 5670,
+  "healthPath": "/",
+  "url": "http://127.0.0.1:5670/",
+  "defaultUrl": "http://127.0.0.1:5670/",
+  "installHint": "尚未安装 DB-GPT 本地服务，请点击“安装服务”自动下载",
+  "command": [
+    "bash",
+    "run.sh"
+  ],
+  "cwd": ".",
+  "startTimeoutSec": 180
+}

@@ -1,0 +1,23 @@
+{
+  "id": "wrenai",
+  "name": "WrenAI 问SQL",
+  "version": "0.1.0",
+  "mode": "managed",
+  "port": 8080,
+  "healthPath": "/mcp",
+  "healthStatus": [
+    200,
+    400,
+    405,
+    406
+  ],
+  "url": "http://127.0.0.1:8080/mcp",
+  "defaultUrl": "http://127.0.0.1:8080/mcp",
+  "installHint": "尚未安装 WrenAI 本地服务，请点击“安装服务”自动下载",
+  "command": [
+    "bash",
+    "run.sh"
+  ],
+  "cwd": ".",
+  "startTimeoutSec": 90
+}

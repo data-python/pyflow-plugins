@@ -1,0 +1,16 @@
+{
+  "id": "zerorunner",
+  "name": "ZeroRunner 自动化测试",
+  "version": "0.1.0",
+  "description": "连接外部 ZeroRunner 服务，在 PyFlow 里使用接口自动化、UI 自动化与测试报告。",
+  "trust": "official",
+  "capabilities": [
+    "service.status",
+    "service.configure"
+  ],
+  "minShell": "20261220",
+  "service": {
+    "mode": "external",
+    "entry": "service/service.json"
+  }
+}

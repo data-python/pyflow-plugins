@@ -1,0 +1,24 @@
+{
+  "id": "doggen",
+  "name": "大狼狗代码生成（归档）",
+  "version": "0.1.0",
+  "description": "已归档：SQL / JSON 解析 + FreeMarker 模板生成代码，由本机 doggen 服务提供。",
+  "trust": "official",
+  "capabilities": [
+    "service.status",
+    "service.start",
+    "service.stop",
+    "service.logs",
+    "service.install",
+    "service.installFile",
+    "service.uninstall",
+    "fs.pickDirectory",
+    "fs.saveFile",
+    "fs.pickFiles"
+  ],
+  "minShell": "20261221",
+  "service": {
+    "mode": "managed",
+    "entry": "service/service.json"
+  }
+}

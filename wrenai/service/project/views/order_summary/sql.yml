@@ -1,0 +1,3 @@
+statement: >
+  SELECT status, COUNT(*) AS order_count, SUM(amount) AS total_amount
+  FROM orders GROUP BY status

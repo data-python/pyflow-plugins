@@ -1,0 +1,16 @@
+{
+  "id": "doggen",
+  "name": "大狼狗代码生成（归档）",
+  "port": 8792,
+  "healthPath": "/health",
+  "url": "http://127.0.0.1:8792/",
+  "command": [
+    "bash",
+    "run.sh"
+  ],
+  "cwd": ".",
+  "startTimeoutSec": 20,
+  "version": "0.1.0",
+  "mode": "managed",
+  "installHint": "尚未安装大狼狗代码生成本地服务，请点击“安装服务”自动下载"
+}

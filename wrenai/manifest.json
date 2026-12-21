@@ -1,0 +1,22 @@
+{
+  "id": "wrenai",
+  "name": "WrenAI 问SQL",
+  "version": "0.1.0",
+  "description": "本地启动 WrenAI MCP 服务并管理语义层入口",
+  "trust": "official",
+  "capabilities": [
+    "service.status",
+    "service.start",
+    "service.stop",
+    "service.logs",
+    "service.install",
+    "service.installFile",
+    "fs.pickFiles",
+    "service.uninstall"
+  ],
+  "minShell": "20261221",
+  "service": {
+    "mode": "managed",
+    "entry": "service/service.json"
+  }
+}

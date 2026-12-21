@@ -1,0 +1,24 @@
+{
+  "id": "vanna-sql",
+  "name": "Vanna 问SQL",
+  "version": "0.2.0",
+  "description": "用自然语言问数据库，Vanna 负责生成 SQL 并执行。",
+  "trust": "official",
+  "capabilities": [
+    "service.status",
+    "service.start",
+    "service.stop",
+    "service.logs",
+    "service.install",
+    "service.installFile",
+    "fs.pickFiles",
+    "service.uninstall",
+    "service.env.get",
+    "service.env.save"
+  ],
+  "minShell": "20261221",
+  "service": {
+    "mode": "managed",
+    "entry": "service/service.json"
+  }
+}

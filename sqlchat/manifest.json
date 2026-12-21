@@ -1,0 +1,22 @@
+{
+  "id": "sqlchat",
+  "name": "SQLChat",
+  "version": "0.1.0",
+  "description": "在对话里写 SQL、查数据库，SQLChat 负责生成与执行。",
+  "trust": "official",
+  "capabilities": [
+    "service.status",
+    "service.start",
+    "service.stop",
+    "service.logs",
+    "service.install",
+    "service.installFile",
+    "fs.pickFiles",
+    "service.uninstall"
+  ],
+  "minShell": "20261220",
+  "service": {
+    "mode": "managed",
+    "entry": "service/service.json"
+  }
+}

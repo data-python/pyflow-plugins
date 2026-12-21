@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyFlow 插件站</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0; padding: 40px 24px; max-width: 720px; margin-inline: auto;
+    font: 14px/1.7 -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    color: #1d2129; background: #fff;
+  }
+  @media (prefers-color-scheme: dark) { body { color: #e5e6eb; background: #17171a; } }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .lead { color: #86909c; font-size: 13px; margin: 0 0 24px; }
+  .card {
+    display: block; padding: 14px 16px; margin-bottom: 10px;
+    border: 1px solid #e5e6eb; border-radius: 8px;
+    text-decoration: none; color: inherit;
+  }
+  @media (prefers-color-scheme: dark) { .card { border-color: #2e2e32; } }
+  .card:hover { border-color: #165dff; }
+  .name { display: block; font-weight: 600; }
+  .meta { display: block; color: #86909c; font-size: 12px; }
+  .desc { display: block; color: #86909c; font-size: 12px; margin-top: 4px; }
+  code { font-family: ui-monospace, Consolas, monospace; }
+</style>
+</head>
+<body>
+  <h1>PyFlow 插件站</h1>
+  <p class="lead">
+    壳从这里拉 <a href="./index.json">index.json</a> 拿插件清单。改插件只需重新发布这一站，不用重新打包壳。
+  </p>
+      <a class="card" href="./db-gpt/">
+        <span class="name">DB-GPT 问SQL</span>
+        <span class="meta">db-gpt · v0.1.0 · 官方</span>
+        <span class="desc">本地启动 DB-GPT 服务并用自然语言查询数据库</span>
+      </a>
+      <a class="card" href="./demo-json2csv/">
+        <span class="name">JSON 转 CSV</span>
+        <span class="meta">demo-json2csv · v0.1.0 · 官方</span>
+        <span class="desc">把 JSON 数组转成 CSV。转换在插件内完成，写盘问壳要能力。</span>
+      </a>
+      <a class="card" href="./doggen/">
+        <span class="name">大狼狗代码生成（归档）</span>
+        <span class="meta">doggen · v0.1.0 · 官方</span>
+        <span class="desc">已归档：SQL / JSON 解析 + FreeMarker 模板生成代码，由本机 doggen 服务提供。</span>
+      </a>
+      <a class="card" href="./json-merge/">
+        <span class="name">JSON 合并</span>
+        <span class="meta">json-merge · v0.1.0 · 官方</span>
+        <span class="desc">挑几个 JSON 文件拼成一个数组。读文件和落盘都问壳要路径，插件只经手字符串。</span>
+      </a>
+      <a class="card" href="./raw-echo/">
+        <span class="name">插件通道自检</span>
+        <span class="meta">raw-echo · v0.1.0 · 社区</span>
+        <span class="desc">验证裸 iframe 通道：能力调用能不能出去、拒绝码能不能回来。</span>
+      </a>
+      <a class="card" href="./resgen/">
+        <span class="name">资源代码生成（归档）</span>
+        <span class="meta">resgen · v0.1.0 · 官方</span>
+        <span class="desc">已归档：资源 + 规则 + LLM 生成代码文件，由本机 resgen 服务提供。</span>
+      </a>
+      <a class="card" href="./sqlchat/">
+        <span class="name">SQLChat</span>
+        <span class="meta">sqlchat · v0.1.0 · 官方</span>
+        <span class="desc">在对话里写 SQL、查数据库，SQLChat 负责生成与执行。</span>
+      </a>
+      <a class="card" href="./vanna-sql/">
+        <span class="name">Vanna 问SQL</span>
+        <span class="meta">vanna-sql · v0.2.0 · 官方</span>
+        <span class="desc">用自然语言问数据库，Vanna 负责生成 SQL 并执行。</span>
+      </a>
+      <a class="card" href="./wrenai/">
+        <span class="name">WrenAI 问SQL</span>
+        <span class="meta">wrenai · v0.1.0 · 官方</span>
+        <span class="desc">本地启动 WrenAI MCP 服务并管理语义层入口</span>
+      </a>
+      <a class="card" href="./zerorunner/">
+        <span class="name">ZeroRunner 自动化测试</span>
+        <span class="meta">zerorunner · v0.1.0 · 官方</span>
+        <span class="desc">连接外部 ZeroRunner 服务，在 PyFlow 里使用接口自动化、UI 自动化与测试报告。</span>
+      </a>
+</body>
+</html>

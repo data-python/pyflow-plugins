@@ -1,0 +1,3 @@
+name: order_summary
+properties:
+  description: "按状态汇总订单数量与金额"

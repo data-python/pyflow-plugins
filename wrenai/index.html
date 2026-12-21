@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WrenAI 问SQL · PyFlow</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --panel: #f7f8fa;
+        --fg: #1d2129;
+        --muted: #86909c;
+        --line: #e5e6eb;
+        --accent: #722ed1;
+        --ok: #00b42a;
+        --warn: #ff7d00;
+        --err: #f53f3f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17171a;
+          --panel: #1f1f23;
+          --fg: #e5e6eb;
+          --muted: #8b8b93;
+          --line: #2e2e32;
+          --accent: #9a5cf0;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 13px/1.6 -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #722ed1, #a96bff);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        flex: none;
+      }
+      .head-main { min-width: 0; flex: 1; }
+      .head-main h1 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
+      .head-main p { margin: 2px 0 0; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+      .chip.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+      .chip.ok i { background: var(--ok); }
+      .chip.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+      .chip.warn i { background: var(--warn); }
+      .chip.err { color: var(--err); border-color: color-mix(in srgb, var(--err) 35%, transparent); }
+      .chip.err i { background: var(--err); }
+      .actions { display: flex; gap: 8px; align-items: center; }
+      button {
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: transparent;
+        color: var(--fg);
+        font-size: 12px;
+        cursor: pointer;
+      }
+      button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      button.danger { color: var(--err); border-color: color-mix(in srgb, var(--err) 35%, var(--line)); }
+      button:disabled { opacity: 0.45; cursor: not-allowed; }
+      main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+      .connected { margin-top: 12px; padding: 12px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent); background: color-mix(in srgb, var(--ok) 8%, var(--bg)); font-size: 12px; }
+      .connected b { color: var(--ok); }
+      .hide { display: none !important; }
+      .empty {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 48px 20px 24px;
+      }
+      .card {
+        width: min(620px, 100%);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+        padding: 22px;
+      }
+      .kicker { color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; }
+      .card h2 { margin: 6px 0 8px; font-size: 18px; }
+      .card p { margin: 0 0 10px; color: var(--muted); }
+      .meta { display: flex; gap: 16px; flex-wrap: wrap; margin: 14px 0; font-size: 12px; color: var(--muted); }
+      .meta b { color: var(--fg); font-weight: 500; }
+      .note {
+        padding: 10px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-size: 12px;
+        color: var(--muted);
+        white-space: pre-wrap;
+      }
+      .note.err { color: var(--err); border-color: color-mix(in srgb, var(--err) 30%, transparent); }
+      pre {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        max-height: 180px;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--bg);
+        font: 11px/1.5 ui-monospace, Consolas, monospace;
+        white-space: pre-wrap;
+      }
+      .hide { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">Wr</div>
+      <div class="head-main">
+        <h1>WrenAI 问SQL</h1>
+        <p>语义层 / MCP 本地服务 · 由本机 WrenAI 服务提供</p>
+      </div>
+      <span class="chip" id="chip"><i></i><span id="chipText">检查中…</span></span>
+      <div class="actions">
+        <button id="refresh">刷新</button>
+        <button id="install" class="primary">安装服务</button>
+        <button id="installFile">本地安装包</button>
+        <button id="start" class="primary">启动服务</button>
+        <button id="stop">停止服务</button>
+        <button id="uninstall" class="danger" title="删除本机服务程序、配置与数据">卸载服务</button>
+      </div>
+    </header>
+    <main>
+      <div class="empty" id="empty">
+        <div class="card">
+          <div class="kicker">TEXT TO SQL · MCP</div>
+          <h2>WrenAI 问SQL</h2>
+          <p>WrenAI 主分支提供本地 CLI / SDK / MCP 能力，当前没有 Web 对话界面，因此此页管理本机 MCP 服务与连通状态。</p>
+          <div class="meta">
+            <span>本机 MCP 地址 <b id="url">http://127.0.0.1:8080/mcp</b></span>
+            <span>管理方式 <b>由桌面端按需启动</b></span>
+          </div>
+          <div class="note" id="note">正在检查本机 WrenAI 服务…</div>
+          <div class="connected hide" id="connected">
+            <b>本地 WrenAI MCP 服务已启动</b><br />
+            可把上面的 MCP 地址交给支持 MCP 的客户端使用；本页不内嵌旧版 AGPL GenBI 界面。
+          </div>
+          <pre id="logs" class="hide"></pre>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
